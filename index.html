@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Buscaminas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Buscaminas</h1>
+    </header>
+
+    <section id="menu">
+      <div class="row">
+        <label for="difficulty">Dificultad:</label>
+        <select id="difficulty">
+          <option value="beginner">Fácil (9×9, 10 minas)</option>
+          <option value="intermediate">Medio (16×16, 40 minas)</option>
+          <option value="expert">Difícil (16×30, 99 minas)</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+
+      <div id="custom-controls" class="row hidden">
+        <label>Filas: <input id="rows" type="number" min="5" max="40" value="9" /></label>
+        <label>Columnas: <input id="cols" type="number" min="5" max="60" value="9" /></label>
+        <label>Minas: <input id="mines" type="number" min="1" value="10" /></label>
+      </div>
+
+      <div class="row">
+        <button id="newGame">Nuevo juego</button>
+        <button id="toggleFullscreen">Pantalla completa</button>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Minas</span>
+            <span id="minesLeft" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Tiempo</span>
+            <span id="timer" class="stat-value">0s</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Reveladas</span>
+            <span id="revealed" class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div id="board" class="board"></div>
+    </main>
+
+    <footer>
+      <p>Controles: clic izquierdo para abrir, clic derecho para marcar bandera. En móvil: tocar para abrir; mantener para marcar. <strong>R</strong> = reiniciar, <strong>F</strong> = pantalla completa.</p>
+      <p id="message"></p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
